@@ -2,6 +2,16 @@
 
 All notable changes to `@smable/ui`.
 
+## 0.22.1 — 2026-11-27
+
+### 🧾 Pokladna: prvky ze Smable Air (krok 1)
+
+- `PosItemTile` v2: nová volba `count` — tmavý odznak s počtem kusů v účtu. Na barevné dlaždici dole vlevo u ceny,
+  se štítkem skladu vedle názvu, na dlaždici s obrázkem vpravo nahoře. Bez `count` se dlaždice kreslí beze změny.
+- `PosCartRow`: nová volba `last` — místo − červený koš („Odebrat …“), když ubrání řádek odebere. Výchozí `false`.
+- Nová komponenta `PosPayMethodButton` — velké teal tlačítko hlavního způsobu platby (Kartou / Hotově),
+  varianta `compact` pro telefon.
+
 ## 0.22.0 — 2026-10-14
 
 ### 🧩 `PosItemTile` v2 (`size`)
