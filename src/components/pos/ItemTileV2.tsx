@@ -57,12 +57,13 @@ export function ItemTileV2({ name, price, color, onClick, disabled, image, image
     return (
       <button type="button" onClick={onClick} disabled={disabled} className={`${base} justify-end bg-neutral-800 text-white`}>
         {img('absolute inset-0 h-full w-full object-cover')}
-        {hasStock && (
-          <span className="absolute left-1.5 top-1.5">
-            <Pill text={stock} level={stockLevel} surface="photo" cls={m.pill} />
+        {/* Sklad vlevo a odznak vpravo v jednom řádku: dlouhý stav skladu se zkrátí, místo aby podlezl pod odznak. */}
+        {(hasStock || badge) && (
+          <span className="absolute inset-x-1.5 top-1.5 flex items-start justify-between gap-1">
+            {hasStock ? <Pill text={stock} level={stockLevel} surface="photo" cls={m.pill} /> : <span />}
+            {badge}
           </span>
         )}
-        {badge && <span className="absolute right-1.5 top-1.5">{badge}</span>}
         <span className={`relative flex flex-col gap-0.5 pt-[34px] ${m.padX} pb-2`} style={{ backgroundImage: SCRIM }}>
           <span className={`line-clamp-2 font-semibold ${m.name}`}>{label}</span>
           {showP && <span className={`self-end whitespace-nowrap font-bold ${m.price}`}>{price}</span>}
@@ -100,20 +101,16 @@ export function ItemTileV2({ name, price, color, onClick, disabled, image, image
       style={color ? { backgroundColor: color } : undefined}
       className={`${base} justify-between ${m.pad} ${color ? '' : 'bg-brand-500 hover:bg-brand-600'} ${textClass}`}
     >
-      {/* Odznak počtu dole vlevo u ceny (Air na iPhonu) — vedle názvu by na úzké dlaždici lámal slova. Dole vlevo je ale
-          i štítek skladu; s ním jde odznak nahoru vedle názvu. */}
-      {badge && hasStock ? (
-        <span className="flex items-start justify-between gap-1.5">
-          <span className={`line-clamp-3 min-w-0 font-semibold ${m.name}`}>{label}</span>
-          {badge}
-        </span>
-      ) : (
-        <span className={`line-clamp-3 font-semibold ${m.name}`}>{label}</span>
-      )}
+      {/* Odznak počtu dole vlevo u ceny (Air na iPhonu) — vedle názvu by na úzké dlaždici ořízl slovo („Cappucci“).
+          Dole vlevo je ale i štítek skladu; s ním jde odznak nad něj a název má dva řádky, aby se vše vešlo. */}
+      <span className={`${badge && hasStock ? 'line-clamp-2' : 'line-clamp-3'} font-semibold ${m.name}`}>{label}</span>
       {(hasStock || showP || badge) && (
-        <span className="flex items-center justify-between gap-1.5">
-          {hasStock ? <Pill text={stock} level={stockLevel} surface={surface} cls={m.pill} /> : badge ?? <span />}
-          {showP && <span className={`shrink-0 whitespace-nowrap font-bold ${m.price}`}>{price}</span>}
+        <span className="flex flex-col items-start gap-1">
+          {hasStock && badge}
+          <span className="flex w-full items-center justify-between gap-1.5">
+            {hasStock ? <Pill text={stock} level={stockLevel} surface={surface} cls={m.pill} /> : badge ?? <span />}
+            {showP && <span className={`shrink-0 whitespace-nowrap font-bold ${m.price}`}>{price}</span>}
+          </span>
         </span>
       )}
     </button>
