@@ -23,6 +23,8 @@ export interface PosItemTileProps {
   size?: TileSize
   /** Stav štítku skladu ve v2: běžný / málo / vyprodáno. */
   stockLevel?: StockLevel
+  /** Jen v2: kolik kusů už je v účtu, naformátované („2“). Prázdné nebo bez něj = bez odznaku. */
+  count?: string | null
 }
 
 const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 focus-visible:ring-offset-2'
@@ -119,6 +121,7 @@ export function PosItemTile(props: PosItemTileProps) {
         stock={props.stock ?? null}
         stockLevel={props.stockLevel ?? 'ok'}
         size={props.size}
+        count={props.count ?? null}
       />
     )
   }

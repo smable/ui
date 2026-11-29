@@ -16,10 +16,10 @@ export type TileSize = 'xs' | 's' | 'l'
 export type StockLevel = 'ok' | 'low' | 'out'
 
 /** Dlaždice v2 (Figma 4g): výška a typografie podle velikosti okruhu (gitpos size_of_item 126 / 157 / 210). Třídy celé kvůli Tailwindu. */
-export const TILE_SIZE: Record<TileSize, { height: string; pad: string; padX: string; name: string; price: string; pill: string }> = {
-  xs: { height: 'h-[96px]', pad: 'p-2', padX: 'px-2', name: 'text-[12px] leading-[15px]', price: 'text-[12px] leading-[15px]', pill: 'text-[10px] leading-[13px] px-[5px]' },
-  s: { height: 'h-[120px]', pad: 'p-2.5', padX: 'px-2.5', name: 'text-[14px] leading-[17px]', price: 'text-[13px] leading-4', pill: 'text-[11px] leading-[14px] px-[7px]' },
-  l: { height: 'h-[148px]', pad: 'p-3', padX: 'px-3', name: 'text-[15px] leading-[19px]', price: 'text-[15px] leading-[19px]', pill: 'text-[12px] leading-[15px] px-[7px]' },
+export const TILE_SIZE: Record<TileSize, { height: string; pad: string; padX: string; name: string; price: string; pill: string; badge: string }> = {
+  xs: { height: 'h-[96px]', pad: 'p-2', padX: 'px-2', name: 'text-[12px] leading-[15px]', price: 'text-[12px] leading-[15px]', pill: 'text-[10px] leading-[13px] px-[5px]', badge: 'h-[22px] min-w-[22px] px-1.5 text-[12px]' },
+  s: { height: 'h-[120px]', pad: 'p-2.5', padX: 'px-2.5', name: 'text-[14px] leading-[17px]', price: 'text-[13px] leading-4', pill: 'text-[11px] leading-[14px] px-[7px]', badge: 'h-[26px] min-w-[26px] px-2 text-[14px]' },
+  l: { height: 'h-[148px]', pad: 'p-3', padX: 'px-3', name: 'text-[15px] leading-[19px]', price: 'text-[15px] leading-[19px]', pill: 'text-[12px] leading-[15px] px-[7px]', badge: 'h-[28px] min-w-[28px] px-2 text-[15px]' },
 }
 
 /** Štítek skladu: málo / vyprodáno mají vlastní barvu, běžný stav se přizpůsobí podkladu. */

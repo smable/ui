@@ -2,6 +2,14 @@
 
 All notable changes to `@smable/ui`.
 
+## Nevydáno
+
+### 🔀 Spojeno z `release/0.22` (0.22.1)
+
+Verze 0.22.1 vyšla 29. 11. 2026 z větve `release/0.22` pro Webovou pokladnu, takže 0.23.0–0.32.2 její
+změny nemají: `PosItemTile` `count`, `PosCartRow` `last`, `PosPayMethodButton` a `PosTabBar` `count`
+(popis u 0.22.1 níže). Další verze z `main` je obsahuje.
+
 ## 0.32.2 — 2026-11-27
 
 - **`SmableAiWidget` nad patičkou hostitele** — lišta a karta čtou `--smable-ai-bar-lift` (výchozí 0) a zvednou se o něj; vkládací skript ho nastaví, když stránka drží u spodního okraje okna vlastní pruh (řádek součtů v reportech backoffice).
@@ -529,6 +537,17 @@ a `AlertBannerType` se rozšířily — kdo nad nimi má vyčerpávající `Reco
   HTML5 drag neaktualizuje, takže nebylo vidět nic. Logika je v interním
   `column-reorder.ts` (`columnDropSide`, `moveColumn`) s testy, ven se neexportuje.
 - **`getDateRange`** počítá kalendářní dny — stejná oprava jako 0.17.4 (předvolby kolem změny času).
+
+## 0.22.1 — 2026-11-27
+
+### 🧾 Pokladna: prvky ze Smable Air (krok 1)
+
+- `PosItemTile` v2: nová volba `count` — tmavý odznak s počtem kusů v účtu. Na barevné dlaždici dole vlevo u ceny,
+  se štítkem skladu nad ním (název pak na dva řádky), na dlaždici s obrázkem vpravo nahoře. Bez `count` se dlaždice kreslí beze změny.
+- `PosCartRow`: nová volba `last` — místo − červený koš („Odebrat …“), když ubrání řádek odebere. Výchozí `false`.
+- Nová komponenta `PosPayMethodButton` — velké teal tlačítko hlavního způsobu platby (Kartou / Hotově),
+  varianta `compact` pro telefon.
+- `PosTabBar`: záložka může mít `count` — odznak s počtem vedle popisku (Účty · počet otevřených účtů). Bez `count` beze změny.
 
 ## 0.22.0 — 2026-10-14
 

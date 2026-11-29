@@ -17,6 +17,17 @@ export interface ItemTileV2Props {
   stock: string | null
   stockLevel: StockLevel
   size: TileSize
+  count: string | null
+}
+
+/** Kolik kusů položky už je v účtu (Air): tmavá pilulka, čtečka přečte „2 v účtu“. */
+function CountBadge({ count, cls }: { count: string; cls: string }) {
+  return (
+    <span className={`inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-neutral-900 font-semibold leading-none text-neutral-50 ${cls}`}>
+      {count}
+      <span className="sr-only"> v účtu</span>
+    </span>
+  )
 }
 
 function Pill({ text, level, surface, cls }: { text: string; level: StockLevel; surface: 'photo' | 'dark' | 'light'; cls: string }) {
@@ -29,13 +40,14 @@ function Pill({ text, level, surface, cls }: { text: string; level: StockLevel; 
 }
 
 /** Dlaždice v2 (Figma 4g): fotka přes celou plochu s gradientem, packshot na bílé kartě, barevná dlaždice; štítek skladu se stavem. */
-export function ItemTileV2({ name, price, color, onClick, disabled, image, imageFit, showPrice, stock, stockLevel, size }: ItemTileV2Props) {
+export function ItemTileV2({ name, price, color, onClick, disabled, image, imageFit, showPrice, stock, stockLevel, size, count }: ItemTileV2Props) {
   const [broken, setBroken] = useState<string | null>(null)
   const m = TILE_SIZE[size]
   const label = nbspUnits(name)
   const hasStock = stock !== null && stock !== ''
   const showP = showPrice && price !== ''
   const withImage = !!image && broken !== image
+  const badge = count ? <CountBadge count={count} cls={m.badge} /> : null
   const base = `relative flex w-full flex-col overflow-hidden rounded-xl text-left transition active:scale-[0.98] disabled:opacity-40 ${FOCUS} ${m.height}`
   const img = (cls: string) => (
     <img src={image ?? undefined} alt="" loading="lazy" decoding="async" onError={() => setBroken(image ?? null)} className={cls} />
@@ -45,9 +57,11 @@ export function ItemTileV2({ name, price, color, onClick, disabled, image, image
     return (
       <button type="button" onClick={onClick} disabled={disabled} className={`${base} justify-end bg-neutral-800 text-white`}>
         {img('absolute inset-0 h-full w-full object-cover')}
-        {hasStock && (
-          <span className="absolute left-1.5 top-1.5">
-            <Pill text={stock} level={stockLevel} surface="photo" cls={m.pill} />
+        {/* Sklad vlevo a odznak vpravo v jednom řádku: dlouhý stav skladu se zkrátí, místo aby podlezl pod odznak. */}
+        {(hasStock || badge) && (
+          <span className="absolute inset-x-1.5 top-1.5 flex items-start justify-between gap-1">
+            {hasStock ? <Pill text={stock} level={stockLevel} surface="photo" cls={m.pill} /> : <span />}
+            {badge}
           </span>
         )}
         <span className={`relative flex flex-col gap-0.5 pt-[34px] ${m.padX} pb-2`} style={{ backgroundImage: SCRIM }}>
@@ -63,6 +77,7 @@ export function ItemTileV2({ name, price, color, onClick, disabled, image, image
       <button type="button" onClick={onClick} disabled={disabled} className={`${base} border border-neutral-200 bg-white text-neutral-900`}>
         <span aria-hidden style={color ? { backgroundColor: color } : undefined} className={`h-1 w-full shrink-0 ${color ? '' : 'bg-brand-500'}`} />
         {img(`min-h-0 w-full flex-1 object-contain ${m.padX} pt-1.5`)}
+        {badge && <span className="absolute right-1.5 top-2.5">{badge}</span>}
         <span className={`flex flex-col gap-0.5 ${m.padX} pb-2 pt-1`}>
           <span className={`line-clamp-2 font-semibold ${m.name}`}>{label}</span>
           {(hasStock || showP) && (
@@ -86,11 +101,16 @@ export function ItemTileV2({ name, price, color, onClick, disabled, image, image
       style={color ? { backgroundColor: color } : undefined}
       className={`${base} justify-between ${m.pad} ${color ? '' : 'bg-brand-500 hover:bg-brand-600'} ${textClass}`}
     >
-      <span className={`line-clamp-3 font-semibold ${m.name}`}>{label}</span>
-      {(hasStock || showP) && (
-        <span className="flex items-center justify-between gap-1.5">
-          {hasStock ? <Pill text={stock} level={stockLevel} surface={surface} cls={m.pill} /> : <span />}
-          {showP && <span className={`shrink-0 whitespace-nowrap font-bold ${m.price}`}>{price}</span>}
+      {/* Odznak počtu dole vlevo u ceny (Air na iPhonu) — vedle názvu by na úzké dlaždici ořízl slovo („Cappucci“).
+          Dole vlevo je ale i štítek skladu; s ním jde odznak nad něj a název má dva řádky, aby se vše vešlo. */}
+      <span className={`${badge && hasStock ? 'line-clamp-2' : 'line-clamp-3'} font-semibold ${m.name}`}>{label}</span>
+      {(hasStock || showP || badge) && (
+        <span className="flex flex-col items-start gap-1">
+          {hasStock && badge}
+          <span className="flex w-full items-center justify-between gap-1.5">
+            {hasStock ? <Pill text={stock} level={stockLevel} surface={surface} cls={m.pill} /> : badge ?? <span />}
+            {showP && <span className={`shrink-0 whitespace-nowrap font-bold ${m.price}`}>{price}</span>}
+          </span>
         </span>
       )}
     </button>
