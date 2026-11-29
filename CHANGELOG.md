@@ -29,8 +29,8 @@ Všechno je volitelné — bez nových props se dosavadní komponenty kreslí be
   počtu vždy tyrkysový). Výchozí `classic` beze změny.
 - Nová komponenta `PosBottomNav` — spodní navigace na telefonu (ikona s popiskem, vybraná tyrkysově, volitelný odznak
   počtu, bezpečná zóna dole).
-- `PosSearchInput`: nová volba `variant="airy"` (bílá pilulka 56 px, `compact` 44 px, křížek „Vymazat hledání“) a
-  `onFocus`. Výchozí `classic` beze změny.
+- `PosSearchInput`: nová volba `variant="airy"` (bílá pilulka 56 px, `compact` 44 px, křížek „Vymazat hledání“),
+  `onFocus` a `tabIndex`. Výchozí `classic` beze změny.
 - `PosCategoryItem`: nová volba `variant="airy"` — kategorie ve sloupci ve vzhledu chipu (56 px, vybraná `neutral-900`).
 - `PosItemTile`: nová volba `icon` (jen `tone="soft"` bez obrázku) — ikona vlevo dole místo ceny pro složku a Zpět.
 - Export `STATUS_DOT` (třídy teček stavu) pro řádky okna Stav.

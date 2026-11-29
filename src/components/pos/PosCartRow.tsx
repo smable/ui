@@ -1,4 +1,5 @@
 import { Minus, Plus, Trash } from 'lucide-react'
+import { DANGER_TEXT } from './status'
 
 export interface PosCartRowProps {
   qty: string
@@ -21,7 +22,7 @@ export interface PosCartRowProps {
   variant?: 'classic' | 'airy'
 }
 
-const DANGER = 'text-[#c62828]'
+const DANGER = DANGER_TEXT
 const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500'
 
 function AiryCartRow({ qty, name, price, discount, onIncrement, onDecrement, onClick, last }: PosCartRowProps) {

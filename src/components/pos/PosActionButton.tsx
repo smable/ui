@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { Loader2 } from 'lucide-react'
 import { PosKbd } from './PosKbd'
 import { ACTION_SIZE, type PosActionSize } from './actionButton'
+import { DANGER_TEXT } from './status'
 
 export type PosActionVariant = 'primary' | 'outline' | 'danger' | 'soft' | 'softDanger' | 'pay'
 export type { PosActionSize }
@@ -31,7 +32,7 @@ const VARIANT: Record<'primary' | 'outline' | 'danger', string> = {
 
 const AIRY_TONE = {
   soft: 'bg-neutral-100 text-neutral-900 hover:bg-neutral-200',
-  softDanger: 'bg-neutral-100 text-[#c62828] hover:bg-red-50',
+  softDanger: `bg-neutral-100 ${DANGER_TEXT} hover:bg-red-50`,
   pay: 'justify-between bg-brand-500 font-bold text-white hover:bg-brand-600 tabular-nums',
 } as const
 

@@ -19,11 +19,13 @@ export interface PosSearchInputProps {
   variant?: 'classic' | 'airy'
   /** Jen `airy`: telefon — 44 px. */
   compact?: boolean
+  /** `-1` = pole mimo pořadí tabulátoru (sbalené hledání pod lupou, které se zaměřuje jen programově). */
+  tabIndex?: number
 }
 
 /** Vyhledávání a zároveň pole pro čtečku. `ref` = zaměření zkratkou (F2). */
 export const PosSearchInput = forwardRef<HTMLInputElement, PosSearchInputProps>(function PosSearchInput(
-  { value, onChange, placeholder = 'Hledat', hint, onEnter, onFocus, variant = 'classic', compact = false },
+  { value, onChange, placeholder = 'Hledat', hint, onEnter, onFocus, variant = 'classic', compact = false, tabIndex },
   ref,
 ) {
   const airy = variant === 'airy'
@@ -39,6 +41,7 @@ export const PosSearchInput = forwardRef<HTMLInputElement, PosSearchInputProps>(
         value={value}
         onChange={(e) => onChange(e.target.value)}
         onFocus={onFocus}
+        tabIndex={tabIndex}
         onKeyDown={(e) => {
           if (e.key === 'Enter' && onEnter) {
             e.preventDefault()
