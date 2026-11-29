@@ -2,6 +2,27 @@
 
 All notable changes to `@smable/ui`.
 
+## Nevydáno (0.22.2)
+
+### 🌬️ Pokladna: stavební prvky vzdušné pokladny (Smable Air)
+
+Všechno je volitelné — bez nových props se dosavadní komponenty kreslí beze změny.
+
+- `PosItemTile`: nová volba `tone="soft"` — dlaždice vzdušné pokladny. Jemný tón barvy z backoffice (18 % na bílém,
+  každý kanál `255 − (255 − c) × 0,18`), tmavý text, název nahoře nejvýš na dva řádky, cena dole vlevo bez „Kč“,
+  pevně 112 px / radius 20 (`compact` = telefon 96 px / 18) bez ohledu na `size`. Odznak počtu vpravo nahoře,
+  na telefonu vpravo dole u ceny. Fotodlaždice a štítek skladu fungují dál (odznak u nich jako v 0.22.1).
+  Výchozí `tone="solid"` = plná barva jako dosud.
+- Nová čistá funkce `softTint(hex)` — jemný tón barvy; neplatná barva vrací `null`.
+- `PosCartRow`: nová volba `variant="airy"` — řádek 56 px, − (počet v kolečku) + vždy vidět (u posledního kusu koš),
+  název 17 px na dva řádky, cena vpravo. Výchozí `classic` beze změny.
+- Nová komponenta `PosCategoryStrip` — vodorovně posuvný pruh kategorií (chipy 56 px, `compact` 44 px), vybraný
+  `neutral-900` s bílým textem, přechod do pozadí na pravém okraji, tlačítka s `aria-pressed`.
+- Nová komponenta `PosStatusPill` — stavová pilulka hlavičky: tečka (ok / warning / error), text a šipka; tlačítko
+  s `aria-haspopup` a `aria-expanded` pro okno Stav.
+- Nová komponenta `PosModeButton` — režim zadávání jako ikona s popiskem (76 × 56 px), `compact` = jen ikona 44 px
+  s `aria-label`; vybraný `neutral-900`.
+
 ## 0.22.1 — 2026-11-27
 
 ### 🧾 Pokladna: prvky ze Smable Air (krok 1)

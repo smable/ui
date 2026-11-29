@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { readableTextClass } from './color'
-import { type StockLevel, type TileSize, TILE_SIZE, nbspUnits, stockPillClass } from './itemTile'
+import { readableTextClass, softTint } from './color'
+import { type StockLevel, type TileSize, SOFT_TILE, TILE_SIZE, nbspUnits, stockPillClass } from './itemTile'
 
 const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 focus-visible:ring-offset-2'
 const SCRIM = 'linear-gradient(to top, rgba(0,0,0,.85) 0%, rgba(0,0,0,.35) 65%, rgba(0,0,0,0) 100%)'
@@ -18,6 +18,8 @@ export interface ItemTileV2Props {
   stockLevel: StockLevel
   size: TileSize
   count: string | null
+  tone: 'solid' | 'soft'
+  compact: boolean
 }
 
 /** Kolik kusů položky už je v účtu (Air): tmavá pilulka, čtečka přečte „2 v účtu“. */
@@ -39,16 +41,17 @@ function Pill({ text, level, surface, cls }: { text: string; level: StockLevel; 
   )
 }
 
-/** Dlaždice v2 (Figma 4g): fotka přes celou plochu s gradientem, packshot na bílé kartě, barevná dlaždice; štítek skladu se stavem. */
-export function ItemTileV2({ name, price, color, onClick, disabled, image, imageFit, showPrice, stock, stockLevel, size, count }: ItemTileV2Props) {
+/** Dlaždice v2 (Figma 4g): fotka přes celou plochu s gradientem, packshot na bílé kartě, barevná dlaždice; štítek skladu se stavem. `tone="soft"` = vzdušná pokladna. */
+export function ItemTileV2({ name, price, color, onClick, disabled, image, imageFit, showPrice, stock, stockLevel, size, count, tone, compact }: ItemTileV2Props) {
   const [broken, setBroken] = useState<string | null>(null)
-  const m = TILE_SIZE[size]
+  const soft = tone === 'soft'
+  const m = soft ? SOFT_TILE[compact ? 'compact' : 'regular'] : TILE_SIZE[size]
   const label = nbspUnits(name)
   const hasStock = stock !== null && stock !== ''
   const showP = showPrice && price !== ''
   const withImage = !!image && broken !== image
   const badge = count ? <CountBadge count={count} cls={m.badge} /> : null
-  const base = `relative flex w-full flex-col overflow-hidden rounded-xl text-left transition active:scale-[0.98] disabled:opacity-40 ${FOCUS} ${m.height}`
+  const base = `relative flex w-full flex-col overflow-hidden ${m.radius} text-left transition active:scale-[0.98] disabled:opacity-40 ${FOCUS} ${m.height}`
   const img = (cls: string) => (
     <img src={image ?? undefined} alt="" loading="lazy" decoding="async" onError={() => setBroken(image ?? null)} className={cls} />
   )
@@ -87,6 +90,41 @@ export function ItemTileV2({ name, price, color, onClick, disabled, image, image
             </span>
           )}
         </span>
+      </button>
+    )
+  }
+
+  if (soft) {
+    const tint = softTint(color)
+    const priceEl = showP ? <span className={`shrink-0 whitespace-nowrap font-semibold tabular-nums text-neutral-700 ${m.price}`}>{price}</span> : <span />
+    const pill = hasStock ? <Pill text={stock} level={stockLevel} surface="light" cls={m.pill} /> : null
+    return (
+      <button
+        type="button"
+        onClick={onClick}
+        disabled={disabled}
+        style={tint ? { backgroundColor: tint } : undefined}
+        className={`${base} justify-between ${m.pad} text-neutral-900 ${tint ? '' : 'bg-brand-50'}`}
+      >
+        {/* Odznak na tabletu vpravo nahoře u názvu; na telefonu vpravo dole u ceny, aby se úzký název nezkracoval.
+            Na telefonu se štítkem skladu jde odznak nad štítek (jako 0.22.1) a název má jeden řádek, aby se vše vešlo. */}
+        {compact ? (
+          <span className={`${badge && hasStock ? 'line-clamp-1' : 'line-clamp-2'} font-semibold ${m.name}`}>{label}</span>
+        ) : (
+          <span className="flex w-full items-start gap-2">
+            <span className={`line-clamp-2 min-w-0 flex-1 font-semibold ${m.name}`}>{label}</span>
+            {badge}
+          </span>
+        )}
+        {(hasStock || showP || (compact && badge)) && (
+          <span className="flex w-full flex-col items-end gap-1">
+            {compact && hasStock && badge}
+            <span className="flex w-full items-center justify-between gap-1.5">
+              {priceEl}
+              {pill ?? (compact ? badge : null)}
+            </span>
+          </span>
+        )}
       </button>
     )
   }

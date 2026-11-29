@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
+import { type PosStatus, STATUS_DOT } from './status'
 
-export type PosStatus = 'ok' | 'warning' | 'error'
+export type { PosStatus }
 
 export interface PosStatusBadgeProps {
   status: PosStatus
@@ -9,18 +10,12 @@ export interface PosStatusBadgeProps {
   onClick?: () => void
 }
 
-const DOT: Record<PosStatus, string> = {
-  ok: 'bg-emerald-500',
-  warning: 'bg-amber-500',
-  error: 'bg-red-500',
-}
-
 export function PosStatusBadge({ status, children, onClick }: PosStatusBadgeProps) {
   const className =
     'inline-flex items-center gap-1.5 rounded-full bg-neutral-200 px-2.5 py-1.5 text-[13px] font-semibold text-neutral-700 whitespace-nowrap'
   const content = (
     <>
-      <span aria-hidden className={`h-2 w-2 rounded-full ${DOT[status]}`} />
+      <span aria-hidden className={`h-2 w-2 rounded-full ${STATUS_DOT[status]}`} />
       {children}
     </>
   )
