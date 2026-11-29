@@ -22,6 +22,18 @@ Všechno je volitelné — bez nových props se dosavadní komponenty kreslí be
   s `aria-haspopup` a `aria-expanded` pro okno Stav.
 - Nová komponenta `PosModeButton` — režim zadávání jako ikona s popiskem (76 × 56 px), `compact` = jen ikona 44 px
   s `aria-label`; vybraný `neutral-900`.
+- `PosActionButton`: nové varianty `soft` (šedé, tmavý text — Uložit účet), `softDanger` (šedé, červený text — Zrušit
+  účet) a `pay` (Zaplatit: popisek vlevo, částka vpravo) a volba `size` `sm` / `md` / `lg` (56 / 52–60 / 64 px).
+  Dosavadní varianty beze změny.
+- `PosTabBar`: nová volba `variant="airy"` — hlavní navigace vzdušné pokladny (vybraná záložka bílá se stínem, odznak
+  počtu vždy tyrkysový). Výchozí `classic` beze změny.
+- Nová komponenta `PosBottomNav` — spodní navigace na telefonu (ikona s popiskem, vybraná tyrkysově, volitelný odznak
+  počtu, bezpečná zóna dole).
+- `PosSearchInput`: nová volba `variant="airy"` (bílá pilulka 56 px, `compact` 44 px, křížek „Vymazat hledání“) a
+  `onFocus`. Výchozí `classic` beze změny.
+- `PosCategoryItem`: nová volba `variant="airy"` — kategorie ve sloupci ve vzhledu chipu (56 px, vybraná `neutral-900`).
+- `PosItemTile`: nová volba `icon` (jen `tone="soft"` bez obrázku) — ikona vlevo dole místo ceny pro složku a Zpět.
+- Export `STATUS_DOT` (třídy teček stavu) pro řádky okna Stav.
 
 ## 0.22.1 — 2026-11-27
 

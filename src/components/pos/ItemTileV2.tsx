@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { type ReactNode, useState } from 'react'
 import { readableTextClass, softTint } from './color'
 import { type StockLevel, type TileSize, SOFT_TILE, TILE_SIZE, nbspUnits, stockPillClass } from './itemTile'
 
@@ -20,6 +20,7 @@ export interface ItemTileV2Props {
   count: string | null
   tone: 'solid' | 'soft'
   compact: boolean
+  icon: ReactNode
 }
 
 /** Kolik kusů položky už je v účtu (Air): tmavá pilulka, čtečka přečte „2 v účtu“. */
@@ -42,7 +43,7 @@ function Pill({ text, level, surface, cls }: { text: string; level: StockLevel; 
 }
 
 /** Dlaždice v2 (Figma 4g): fotka přes celou plochu s gradientem, packshot na bílé kartě, barevná dlaždice; štítek skladu se stavem. `tone="soft"` = vzdušná pokladna. */
-export function ItemTileV2({ name, price, color, onClick, disabled, image, imageFit, showPrice, stock, stockLevel, size, count, tone, compact }: ItemTileV2Props) {
+export function ItemTileV2({ name, price, color, onClick, disabled, image, imageFit, showPrice, stock, stockLevel, size, count, tone, compact, icon }: ItemTileV2Props) {
   const [broken, setBroken] = useState<string | null>(null)
   const soft = tone === 'soft'
   const m = soft ? SOFT_TILE[compact ? 'compact' : 'regular'] : TILE_SIZE[size]
@@ -96,7 +97,13 @@ export function ItemTileV2({ name, price, color, onClick, disabled, image, image
 
   if (soft) {
     const tint = softTint(color)
-    const priceEl = showP ? <span className={`shrink-0 whitespace-nowrap font-semibold tabular-nums text-neutral-700 ${m.price}`}>{price}</span> : <span />
+    const priceEl = showP ? (
+      <span className={`shrink-0 whitespace-nowrap font-semibold tabular-nums text-neutral-700 ${m.price}`}>{price}</span>
+    ) : icon ? (
+      <span aria-hidden className={`flex shrink-0 text-neutral-700 ${compact ? '[&_svg]:h-[18px] [&_svg]:w-[18px]' : '[&_svg]:h-5 [&_svg]:w-5'}`}>{icon}</span>
+    ) : (
+      <span />
+    )
     const pill = hasStock ? <Pill text={stock} level={stockLevel} surface="light" cls={m.pill} /> : null
     return (
       <button
@@ -116,7 +123,7 @@ export function ItemTileV2({ name, price, color, onClick, disabled, image, image
             {badge}
           </span>
         )}
-        {(hasStock || showP || (compact && badge)) && (
+        {(hasStock || showP || icon || (compact && badge)) && (
           <span className="flex w-full flex-col items-end gap-1">
             {compact && hasStock && badge}
             <span className="flex w-full items-center justify-between gap-1.5">

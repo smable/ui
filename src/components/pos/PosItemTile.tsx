@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { type ReactNode, useState } from 'react'
 import { readableTextClass } from './color'
 import { type StockLevel, type TileSize, tileFooter } from './itemTile'
 import { ItemTileV2 } from './ItemTileV2'
@@ -33,6 +33,11 @@ export interface PosItemTileProps {
   tone?: 'solid' | 'soft'
   /** Jen `tone="soft"`: telefon — 96 px, menší písmo, odznak počtu vpravo dole u ceny místo vpravo nahoře. */
   compact?: boolean
+  /**
+   * Jen `tone="soft"` bez obrázku: ikona vlevo dole místo ceny (složka, Zpět) — dlaždice, která nic nepřidává,
+   * se tak odliší od položky i v šedém tónu. Barvu dědí přes `currentColor`.
+   */
+  icon?: ReactNode
 }
 
 const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 focus-visible:ring-offset-2'
@@ -132,6 +137,7 @@ export function PosItemTile(props: PosItemTileProps) {
         count={props.count ?? null}
         tone={props.tone ?? 'solid'}
         compact={props.compact ?? false}
+        icon={props.icon ?? null}
       />
     )
   }

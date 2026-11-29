@@ -8,11 +8,30 @@ export interface PosCategoryItemProps {
   icon?: ReactNode
   /** Druhý řádek pod názvem — aktuální stav (Nastavení pokladny: „Epson · 192.168.1.50“). */
   description?: string
+  /**
+   * `airy` = kategorie ve sloupci vzdušné pokladny (Smable Air, vzhled chipu): 56 px, pilulka, vybraná `neutral-900`
+   * s bílým textem, ostatní `neutral-600`. Bere jen `label`. Výchozí `classic` beze změny.
+   */
+  variant?: 'classic' | 'airy'
 }
 
 const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500'
 
-export function PosCategoryItem({ label, selected, onClick, icon, description }: PosCategoryItemProps) {
+export function PosCategoryItem({ label, selected, onClick, icon, description, variant = 'classic' }: PosCategoryItemProps) {
+  if (variant === 'airy') {
+    return (
+      <button
+        type="button"
+        aria-pressed={selected}
+        onClick={onClick}
+        className={`h-14 w-full truncate rounded-full px-5 text-left text-[17px] leading-[21px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-500 ${
+          selected ? 'bg-neutral-900 font-semibold text-white' : 'font-medium text-neutral-600 hover:bg-neutral-200/60 hover:text-neutral-900'
+        }`}
+      >
+        {label}
+      </button>
+    )
+  }
   if (icon == null && description === undefined) {
     return (
       <button
