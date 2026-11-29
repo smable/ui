@@ -11,6 +11,7 @@ All notable changes to `@smable/ui`.
 - `PosCartRow`: nová volba `last` — místo − červený koš („Odebrat …“), když ubrání řádek odebere. Výchozí `false`.
 - Nová komponenta `PosPayMethodButton` — velké teal tlačítko hlavního způsobu platby (Kartou / Hotově),
   varianta `compact` pro telefon.
+- `PosTabBar`: záložka může mít `count` — odznak s počtem vedle popisku (Účty · počet otevřených účtů). Bez `count` beze změny.
 
 ## 0.22.0 — 2026-10-14
 
