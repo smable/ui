@@ -12,13 +12,15 @@ export interface PosSheetProps {
   footer?: ReactNode
   /** aria-label křížku. */
   closeLabel?: string
+  /** `center` = okno uprostřed (tablet, počítač) místo panelu zdola. */
+  placement?: 'bottom' | 'center'
 }
 
 /**
  * Spodní panel pro dotykové podoby na výšku (účet, detail položky, jiná částka).
  * Na širokých obrazovkách patří místo něj SmableDrawer.
  */
-export function PosSheet({ open, onClose, title, children, footer, closeLabel = 'Zavřít' }: PosSheetProps) {
+export function PosSheet({ open, onClose, title, children, footer, closeLabel = 'Zavřít', placement = 'bottom' }: PosSheetProps) {
   const panelRef = useRef<HTMLDivElement>(null)
   const [shown, setShown] = useState(false)
   // Esc a zámek posunu přes sdílený useOverlay (zásobník vrstev, počítaný zámek). Fokus řeší
@@ -42,8 +44,9 @@ export function PosSheet({ open, onClose, title, children, footer, closeLabel = 
   }, [open])
 
   if (!open || typeof document === 'undefined') return null
+  const center = placement === 'center'
   return createPortal(
-    <div className="fixed inset-0 z-50 flex items-end">
+    <div className={`fixed inset-0 z-50 flex ${center ? 'items-center justify-center p-6' : 'items-end'}`}>
       <div aria-hidden onClick={onClose} className={`absolute inset-0 bg-neutral-950/50 transition-opacity duration-200 ${shown ? 'opacity-100' : 'opacity-0'}`} />
       <div
         ref={panelRef}
@@ -51,11 +54,17 @@ export function PosSheet({ open, onClose, title, children, footer, closeLabel = 
         aria-modal="true"
         aria-label={title}
         tabIndex={-1}
-        className={`relative flex max-h-[92%] w-full flex-col rounded-t-2xl bg-white shadow-2xl outline-none transition-transform duration-200 ease-out ${shown ? 'translate-y-0' : 'translate-y-full'}`}
+        className={`relative flex w-full flex-col bg-white shadow-2xl outline-none duration-200 ease-out ${
+          center
+            ? `max-h-full max-w-[720px] rounded-3xl pt-3 transition-opacity ${shown ? 'opacity-100' : 'opacity-0'}`
+            : `max-h-[92%] rounded-t-2xl transition-transform ${shown ? 'translate-y-0' : 'translate-y-full'}`
+        }`}
       >
-        <div className="flex shrink-0 justify-center pt-2">
-          <span aria-hidden className="h-1 w-10 rounded-full bg-neutral-300" />
-        </div>
+        {!center && (
+          <div className="flex shrink-0 justify-center pt-2">
+            <span aria-hidden className="h-1 w-10 rounded-full bg-neutral-300" />
+          </div>
+        )}
         {title && (
           <div className="flex shrink-0 items-center gap-3 px-4 pb-2 pt-1">
             <h2 className="min-w-0 flex-1 truncate text-[17px] font-bold text-neutral-900">{title}</h2>

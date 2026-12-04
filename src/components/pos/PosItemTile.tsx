@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { type ReactNode, useState } from 'react'
 import { readableTextClass } from './color'
 import { type StockLevel, type TileSize, tileFooter } from './itemTile'
 import { ItemTileV2 } from './ItemTileV2'
@@ -23,8 +23,21 @@ export interface PosItemTileProps {
   size?: TileSize
   /** Stav štítku skladu ve v2: běžný / málo / vyprodáno. */
   stockLevel?: StockLevel
-  /** Jen v2: kolik kusů už je v účtu, naformátované („2“). Prázdné nebo bez něj = bez odznaku. */
+  /** Jen v2 a `tone="soft"`: kolik kusů už je v účtu, naformátované („2“). Prázdné nebo bez něj = bez odznaku. */
   count?: string | null
+  /**
+   * `soft` = dlaždice vzdušné pokladny (Smable Air): jemný tón barvy (18 % na bílém), tmavý text, název nahoře
+   * na dva řádky, cena dole vlevo, pevné rozměry 112 px (`compact` 96 px) bez ohledu na `size`. Fotka a štítek
+   * skladu fungují dál. Výchozí `solid` = plná barva jako dosud.
+   */
+  tone?: 'solid' | 'soft'
+  /** Jen `tone="soft"`: telefon — 96 px, menší písmo, odznak počtu vpravo dole u ceny místo vpravo nahoře. */
+  compact?: boolean
+  /**
+   * Jen `tone="soft"` bez obrázku: ikona vlevo dole místo ceny (složka, Zpět) — dlaždice, která nic nepřidává,
+   * se tak odliší od položky i v šedém tónu. Barvu dědí přes `currentColor`.
+   */
+  icon?: ReactNode
 }
 
 const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 focus-visible:ring-offset-2'
@@ -105,9 +118,9 @@ function ItemTileLegacy({ name, price, color, onClick, disabled, image, imageFit
   )
 }
 
-/** Dlaždice položky — rozměr a typografie podle Airu (120 px, název vlevo nahoře, cena vpravo dole). S `image` je název s cenou a skladem v pruhu dole; `imageFit="contain"` dá obrázek celý nad pruh, `showPrice` a `stock` řídí spodní řádek. Se `size` kreslí dlaždici v2 (viz `size`). */
+/** Dlaždice položky — rozměr a typografie podle Airu (120 px, název vlevo nahoře, cena vpravo dole). S `image` je název s cenou a skladem v pruhu dole; `imageFit="contain"` dá obrázek celý nad pruh, `showPrice` a `stock` řídí spodní řádek. Se `size` kreslí dlaždici v2 (viz `size`), s `tone="soft"` dlaždici vzdušné pokladny. */
 export function PosItemTile(props: PosItemTileProps) {
-  if (props.size) {
+  if (props.size || props.tone === 'soft') {
     return (
       <ItemTileV2
         name={props.name}
@@ -120,8 +133,11 @@ export function PosItemTile(props: PosItemTileProps) {
         showPrice={props.showPrice ?? true}
         stock={props.stock ?? null}
         stockLevel={props.stockLevel ?? 'ok'}
-        size={props.size}
+        size={props.size ?? 's'}
         count={props.count ?? null}
+        tone={props.tone ?? 'solid'}
+        compact={props.compact ?? false}
+        icon={props.icon ?? null}
       />
     )
   }

@@ -538,6 +538,42 @@ a `AlertBannerType` se rozšířily — kdo nad nimi má vyčerpávající `Reco
   `column-reorder.ts` (`columnDropSide`, `moveColumn`) s testy, ven se neexportuje.
 - **`getDateRange`** počítá kalendářní dny — stejná oprava jako 0.17.4 (předvolby kolem změny času).
 
+## 0.22.2 — 2026-12-05
+
+### 🌬️ Pokladna: stavební prvky vzdušné pokladny (Smable Air)
+
+Všechno je volitelné — bez nových props se dosavadní komponenty kreslí beze změny.
+
+- `PosItemTile`: nová volba `tone="soft"` — dlaždice vzdušné pokladny. Jemný tón barvy z backoffice (18 % na bílém,
+  každý kanál `255 − (255 − c) × 0,18`), tmavý text, název nahoře nejvýš na dva řádky, cena dole vlevo bez „Kč“,
+  pevně 112 px / radius 20 (`compact` = telefon 96 px / 18) bez ohledu na `size`. Odznak počtu vpravo nahoře,
+  na telefonu vpravo dole u ceny. Fotodlaždice a štítek skladu fungují dál (odznak u nich jako v 0.22.1).
+  Výchozí `tone="solid"` = plná barva jako dosud.
+- Nová čistá funkce `softTint(hex)` — jemný tón barvy; neplatná barva vrací `null`.
+- `PosCartRow`: nová volba `variant="airy"` — řádek 56 px, − (počet v kolečku) + vždy vidět (u posledního kusu koš),
+  název 17 px na dva řádky, cena vpravo. Výchozí `classic` beze změny.
+- Nová komponenta `PosCategoryStrip` — vodorovně posuvný pruh kategorií (chipy 56 px, `compact` 44 px), vybraný
+  `neutral-900` s bílým textem, přechod do pozadí na pravém okraji, tlačítka s `aria-pressed`.
+- Nová komponenta `PosStatusPill` — stavová pilulka hlavičky: tečka (ok / warning / error), text a šipka; tlačítko
+  s `aria-haspopup` a `aria-expanded` pro okno Stav.
+- Nová komponenta `PosModeButton` — režim zadávání jako ikona s popiskem (76 × 56 px), `compact` = jen ikona 44 px
+  s `aria-label`; vybraný `neutral-900`.
+- `PosActionButton`: nové varianty `soft` (šedé, tmavý text — Uložit účet), `softDanger` (šedé, červený text — Zrušit
+  účet) a `pay` (Zaplatit: popisek vlevo, částka vpravo) a volba `size` `sm` / `md` / `lg` (56 / 52–60 / 64 px).
+  Dosavadní varianty beze změny.
+- `PosTabBar`: nová volba `variant="airy"` — hlavní navigace vzdušné pokladny (vybraná záložka bílá se stínem, odznak
+  počtu vždy tyrkysový). Výchozí `classic` beze změny.
+- Nová komponenta `PosBottomNav` — spodní navigace na telefonu (ikona s popiskem, vybraná tyrkysově, volitelný odznak
+  počtu, bezpečná zóna dole).
+- `PosSearchInput`: nová volba `variant="airy"` (bílá pilulka 56 px, `compact` 44 px, křížek „Vymazat hledání“),
+  `onFocus` a `tabIndex`. Výchozí `classic` beze změny.
+- `PosCategoryItem`: nová volba `variant="airy"` — kategorie ve sloupci ve vzhledu chipu (56 px, vybraná `neutral-900`).
+- `PosItemTile`: nová volba `icon` (jen `tone="soft"` bez obrázku) — ikona vlevo dole místo ceny pro složku a Zpět.
+- Export `STATUS_DOT` (třídy teček stavu) pro řádky okna Stav.
+- `PosCartRow`: nová volba `detail` — druhý řádek pod názvem (přísady jídla), u `classic` i `airy`; bez ní beze změny.
+- `PosSheet`: nová volba `placement="center"` — okno uprostřed obrazovky (tablet, počítač) místo panelu zdola;
+  výchozí `bottom` beze změny.
+
 ## 0.22.1 — 2026-11-27
 
 ### 🧾 Pokladna: prvky ze Smable Air (krok 1)
