@@ -2,7 +2,7 @@
 
 All notable changes to `@smable/ui`.
 
-## Nevydáno (0.22.2)
+## 0.22.2 — 2026-12-05
 
 ### 🌬️ Pokladna: stavební prvky vzdušné pokladny (Smable Air)
 
@@ -34,6 +34,9 @@ Všechno je volitelné — bez nových props se dosavadní komponenty kreslí be
 - `PosCategoryItem`: nová volba `variant="airy"` — kategorie ve sloupci ve vzhledu chipu (56 px, vybraná `neutral-900`).
 - `PosItemTile`: nová volba `icon` (jen `tone="soft"` bez obrázku) — ikona vlevo dole místo ceny pro složku a Zpět.
 - Export `STATUS_DOT` (třídy teček stavu) pro řádky okna Stav.
+- `PosCartRow`: nová volba `detail` — druhý řádek pod názvem (přísady jídla), u `classic` i `airy`; bez ní beze změny.
+- `PosSheet`: nová volba `placement="center"` — okno uprostřed obrazovky (tablet, počítač) místo panelu zdola;
+  výchozí `bottom` beze změny.
 
 ## 0.22.1 — 2026-11-27
 

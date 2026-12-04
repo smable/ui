@@ -4,6 +4,8 @@ import { DANGER_TEXT } from './status'
 export interface PosCartRowProps {
   qty: string
   name: string
+  /** Druhý řádek pod názvem (přísady jídla); bez něj se nekreslí. */
+  detail?: string
   /** Částka řádku tak, jak ji chce konzument zobrazit (pokladna: po slevě na položku), naformátovaná. */
   price: string
   /** Sleva zobrazená pod částkou („−8,90“); bez ní se druhý řádek nekreslí. */
@@ -25,7 +27,7 @@ export interface PosCartRowProps {
 const DANGER = DANGER_TEXT
 const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500'
 
-function AiryCartRow({ qty, name, price, discount, onIncrement, onDecrement, onClick, last }: PosCartRowProps) {
+function AiryCartRow({ qty, name, detail, price, discount, onIncrement, onDecrement, onClick, last }: PosCartRowProps) {
   const step = `flex h-11 w-11 shrink-0 items-center justify-center rounded-full ${FOCUS}`
   return (
     <div className="flex min-h-[56px] items-center gap-3 border-b border-neutral-100">
@@ -56,6 +58,7 @@ function AiryCartRow({ qty, name, price, discount, onIncrement, onDecrement, onC
         className={`min-w-0 flex-1 self-stretch rounded-lg py-2 text-left text-[17px] leading-[21px] text-neutral-900 disabled:cursor-default ${FOCUS}`}
       >
         <span className="line-clamp-2">{name}</span>
+        {detail && <span className="mt-0.5 block text-[13px] leading-4 text-neutral-600">{detail}</span>}
       </button>
       <div className="flex shrink-0 flex-col items-end">
         <span className="whitespace-nowrap text-[17px] font-medium tabular-nums text-neutral-900">{price}</span>
@@ -67,7 +70,7 @@ function AiryCartRow({ qty, name, price, discount, onIncrement, onDecrement, onC
 
 export function PosCartRow(props: PosCartRowProps) {
   if (props.variant === 'airy') return <AiryCartRow {...props} />
-  const { qty, name, price, discount, onIncrement, onDecrement, onClick, last = false } = props
+  const { qty, name, detail, price, discount, onIncrement, onDecrement, onClick, last = false } = props
   const step = 'flex h-[42px] w-[42px] items-center justify-center rounded-md text-[17px] font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500'
   return (
     <div className="flex items-center gap-2.5 border-b border-neutral-200 px-4 py-1.5">
@@ -84,6 +87,7 @@ export function PosCartRow(props: PosCartRowProps) {
       </div>
       <button type="button" onClick={onClick} disabled={!onClick} className="min-w-0 flex-1 self-stretch truncate text-left text-[15px] font-semibold text-neutral-900 disabled:cursor-default">
         {name}
+        {detail && <span className="block truncate text-[12px] font-normal text-neutral-600">{detail}</span>}
       </button>
       <div className="flex flex-col items-end">
         <span className="text-[15px] font-semibold text-neutral-900">{price}</span>
